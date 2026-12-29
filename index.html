@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uang & Kembalian Ceria — Media Belajar Matematika oleh Inez Ardelia Maliha</title>
+  <style>
+    :root {
+      --baby-blue: #cfe8ff;
+      --baby-blue-deep: #7bb8f0;
+      --baby-blue-soft: #eef7ff;
+      --pink-muda: #ffd6e7;
+      --pink-deep: #f28cb8;
+      --pink-soft: #fff5f9;
+      --ink: #1e3552;
+      --muted: #4b6584;
+      --card: #ffffff;
+      --ok: #2e9e77;
+      --ok-bg: #e6f7f1;
+      --warn: #d4882a;
+      --warn-bg: #fff6e6;
+      --radius: 22px;
+      --shadow: 0 10px 26px rgba(74, 130, 185, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', 'Nunito', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(160deg, var(--baby-blue-soft) 0%, #f7f9ff 48%, var(--pink-soft) 100%);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(125deg, #9ed0ff 0%, #c8e5ff 48%, #ffc8e0 100%);
+      border-bottom: 3px solid #ffffff;
+      padding: 20px 24px;
+      box-shadow: 0 6px 20px rgba(123, 184, 240, 0.22);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .mascot {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background: #ffffff;
+      border: 3px solid var(--pink-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(242, 140, 184, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.42rem;
+      font-weight: 800;
+      color: #163252;
+    }
+
+    .brand p {
+      margin: 3px 0 0;
+      font-size: 0.92rem;
+      color: #2b4c70;
+      font-weight: 600;
+    }
+
+    .header-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.85);
+      color: #1e3552;
+      border: 1.5px solid #ffffff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 20px auto 48px;
+      padding: 0 16px;
+    }
+
+    .control-bar {
+      background: var(--card);
+      border: 2px solid var(--baby-blue);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+      align-items: end;
+    }
+
+    .control-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #234b75;
+      margin-bottom: 6px;
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      padding: 11px 13px;
+      border: 2px solid var(--baby-blue);
+      border-radius: 14px;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: #ffffff;
+      font-weight: 600;
+    }
+
+    select:focus, input[type="text"]:focus {
+      outline: none;
+      border-color: var(--pink-deep);
+      box-shadow: 0 0 0 3px rgba(242, 140, 184, 0.22);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 15px;
+      padding: 11px 16px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--ink);
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-blue {
+      background: linear-gradient(135deg, #8ec7ff, #65aff5);
+      color: #102a43;
+      box-shadow: 0 4px 12px rgba(101, 175, 245, 0.35);
+    }
+
+    .btn-pink {
+      background: linear-gradient(135deg, #ffb3d4, #f472ab);
+      color: #4a122a;
+      box-shadow: 0 4px 12px rgba(244, 114, 171, 0.32);
+    }
+
+    .btn-soft {
+      background: var(--baby-blue-soft);
+      border: 1.5px solid var(--baby-blue);
+      color: #1d4269;
+    }
+
+    .btn-pink-soft {
+      background: var(--pink-soft);
+      border: 1.5px solid var(--pink-muda);
+      color: #7c2249;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      background: #ffffff;
+      color: var(--muted);
+      border: 2px solid var(--baby-blue);
+      padding: 11px 16px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #9ed0ff, #ffc8e0);
+      color: #142c47;
+      border-color: var(--pink-deep);
+      box-shadow: 0 6px 16px rgba(123, 184, 240, 0.25);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 2px solid var(--baby-blue);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .card.pink-border {
+      border-color: var(--pink-muda);
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.18rem;
+      color: #193b61;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* 5 Kemampuan (Sulit -> Mudah) */
+    .skill-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin: 14px 0 16px;
+    }
+
+    @media (max-width: 760px) {
+      .skill-tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .skill-chip {
+      border: 2px solid var(--baby-blue);
+      background: var(--baby-blue-soft);
+      border-radius: 16px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: #1d4269;
+      transition: all 0.14s ease;
+    }
+
+    .skill-chip.active {
+      background: linear-gradient(135deg, #b8deff, #ffd6e7);
+      border-color: var(--pink-deep);
+      color: #162f4d;
+      transform: translateY(-2px);
+    }
+
+    .skill-chip .diff-tag {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      background: #ffffff;
+      border: 1px solid var(--baby-blue-deep);
+    }
+
+    .learning-stage {
+      background: linear-gradient(145deg, #f2f9ff 0%, #fff7fa 100%);
+      border: 2px solid var(--pink-muda);
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .visual-showcase {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      background: #ffffff;
+      border: 2px solid var(--baby-blue);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .genai-card {
+      background: #ffffff;
+      border-left: 6px solid var(--pink-deep);
+      border-radius: 16px;
+      padding: 14px 16px;
+      border-top: 1px solid var(--pink-muda);
+      border-right: 1px solid var(--pink-muda);
+      border-bottom: 1px solid var(--pink-muda);
+    }
+
+    .tag-pill {
+      display: inline-block;
+      background: var(--pink-muda);
+      color: #6d1b40;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .tag-blue {
+      background: var(--baby-blue);
+      color: #163a63;
+    }
+
+    /* Money Cards */
+    .money-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .money-tile {
+      background: #ffffff;
+      border: 2px solid var(--baby-blue);
+      border-radius: 18px;
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .money-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--pink-deep);
+      box-shadow: 0 8px 18px rgba(242, 140, 184, 0.22);
+    }
+
+    .money-tile.selected {
+      border-color: #e05292;
+      background: #fff5f9;
+      box-shadow: 0 0 0 3px rgba(242, 140, 184, 0.28);
+    }
+
+    .money-label {
+      margin-top: 6px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .money-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Game Arena */
+    .game-arena {
+      background: linear-gradient(150deg, #f3f9ff 0%, #fff6fa 100%);
+      border: 2px solid var(--baby-blue-deep);
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .game-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .score-pill {
+      background: #ffffff;
+      border: 2px solid var(--pink-muda);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #6d1b40;
+    }
+
+    .prompt-banner {
+      background: #ffffff;
+      border: 2px solid var(--baby-blue);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .tray-box {
+      background: #ffffff;
+      border: 2px dashed var(--pink-deep);
+      border-radius: 16px;
+      padding: 12px 14px;
+      min-height: 64px;
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feedback-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .feedback-box.ok {
+      display: block;
+      background: var(--ok-bg);
+      border: 2px solid #7bd4b5;
+      color: #155942;
+    }
+
+    .feedback-box.retry {
+      display: block;
+      background: var(--warn-bg);
+      border: 2px solid #f5be76;
+      color: #7c490d;
+    }
+
+    /* Chatbot & Analytics */
+    .chat-box {
+      max-height: 280px;
+      overflow-y: auto;
+      background: #f8fbff;
+      border: 2px solid var(--baby-blue);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bubble {
+      padding: 10px 14px;
+      border-radius: 16px;
+      max-width: 88%;
+      font-size: 0.92rem;
+    }
+
+    .bubble-bot {
+      background: var(--baby-blue);
+      color: #132f4c;
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+
+    .bubble-user {
+      background: var(--pink-muda);
+      color: #5a1634;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .q-chip {
+      background: #ffffff;
+      border: 1.5px solid var(--baby-blue-deep);
+      color: #1c4169;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .q-chip:hover { background: var(--pink-soft); border-color: var(--pink-deep); }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi {
+      background: linear-gradient(135deg, var(--baby-blue-soft), var(--pink-soft));
+      border: 2px solid var(--baby-blue);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .kpi .k-lbl { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+    .kpi .k-val { font-size: 1.45rem; font-weight: 800; color: #193b61; margin-top: 2px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--baby-blue);
+      text-align: left;
+    }
+
+    th {
+      background: var(--baby-blue-soft);
+      color: #193b61;
+      font-weight: 800;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 14px 16px 28px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="mascot" aria-hidden="true">
+          <svg width="44" height="44" viewBox="0 0 64 64">
+            <circle cx="32" cy="34" r="22" fill="#ffe0ee" stroke="#1e3552" stroke-width="2.5"/>
+            <circle cx="24" cy="31" r="3.5" fill="#1e3552"/>
+            <circle cx="40" cy="31" r="3.5" fill="#1e3552"/>
+            <circle cx="25" cy="29.8" r="1.2" fill="#ffffff"/>
+            <circle cx="41" cy="29.8" r="1.2" fill="#ffffff"/>
+            <ellipse cx="18" cy="37" rx="4" ry="2.5" fill="#ff9bc7" opacity="0.8"/>
+            <ellipse cx="46" cy="37" rx="4" ry="2.5" fill="#ff9bc7" opacity="0.8"/>
+            <path d="M25 40 Q32 46 39 40" fill="none" stroke="#1e3552" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M16 20 Q32 8 48 20" fill="none" stroke="#65aff5" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Uang &amp; Kembalian Ceria</h1>
+          <p>Media Belajar Visual &amp; Latihan Interaktif Matematika untuk Siswa Autis • Dirancang oleh <strong>Inez Ardelia Maliha</strong></p>
+        </div>
+      </div>
+      <div class="header-badges">
+        <span class="badge">Perancang: Inez Ardelia Maliha</span>
+        <span class="badge">5 Kemampuan (Sulit → Mudah)</span>
+        <span class="badge">SLB • Matematika</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Top Controls -->
+    <div class="control-bar">
+      <div class="control-group">
+        <label for="profileSelect">Profil Siswa Simulasi (Anonim)</label>
+        <select id="profileSelect" onchange="changeProfile()">
+          <option value="A-01">A-01 • Visual Kuat &amp; Suka Angka • Fokus Tinggi</option>
+          <option value="A-02">A-02 • Sensitif Suara • Butuh Urutan Jelas</option>
+          <option value="A-03">A-03 • Cepat Lelah • Suka Tantangan Singkat</option>
+          <option value="A-04">A-04 • Butuh Bantuan Bertahap • Latihan Dasar</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="supportSelect">Level Dukungan Adaptif</label>
+        <select id="supportSelect" onchange="updateAdaptiveBox()">
+          <option value="mandiri">Mandiri Terarah (Isyarat Singkat)</option>
+          <option value="visual" selected>Dukungan Visual &amp; Langkah Runtut</option>
+          <option value="intensif">Bantuan Penuh (Satu Langkah per Waktu)</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label>Panduan Suara (Opsional)</label>
+        <button class="btn btn-soft" style="width:100%" onclick="toggleVoice()">
+          <span id="voiceBtnLabel">🔊 Suara Aktif (Klik Matikan)</span>
+        </button>
+      </div>
+      <div class="control-group">
+        <label>Gaya Penjelasan</label>
+        <button class="btn btn-pink" style="width:100%" onclick="cycleGenNote()">
+          ✨ Ganti Tips Belajar
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('belajar-5', this)">1. Modul 5 Kemampuan (Sulit → Mudah)</button>
+      <button class="tab-btn" onclick="showTab('game-latihan', this)">2. Game Latihan Uang &amp; Kembalian</button>
+      <button class="tab-btn" onclick="showTab('chatbot-adaptif', this)">3. Tanya Teman Belajar</button>
+      <button class="tab-btn" onclick="showTab('analytics-asesmen', this)">4. Rekap Belajar &amp; Catatan Guru</button>
+    </div>
+
+    <!-- TAB 1: 5 KEMAMPUAN (SULIT -> MUDAH) -->
+    <div id="belajar-5" class="tab-panel active">
+      <div class="card">
+        <h2>🪜 Alur 5 Kemampuan Mengenal Uang &amp; Kembalian (Dari Tingkat Sulit ke Mudah)</h2>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:0.93rem;">
+          Urutan sengaja disusun dari <strong>tantangan paling kompleks (Kemampuan 1: Menentukan Kembalian Pecahan Campuran)</strong> hingga <strong>paling dasar (Kemampuan 5: Mengenal Nilai Pecahan Uang)</strong> agar siswa dapat berlatih bertahap sesuai kesiapan visual dan kognitifnya.
+        </p>
+
+        <div class="skill-tabs" id="skillTabs"></div>
+
+        <div class="learning-stage">
+          <div class="visual-showcase" id="skillVisualBox"></div>
+
+          <div class="genai-card">
+            <span class="tag-pill">✨ Panduan Langkah demi Langkah (Bahasa Sederhana &amp; Tenang)</span>
+            <div id="skillGenText" style="font-size:0.96rem;"></div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
+            <button class="btn btn-blue" onclick="speakSkill()">🔊 Bacakan Penjelasan</button>
+            <button class="btn btn-pink" onclick="goToGameForSkill()">🎮 Mainkan Game Kemampuan Ini</button>
+            <button class="btn btn-soft" onclick="prevSkill()">⬅ Kemampuan Sebelumnya</button>
+            <button class="btn btn-soft" onclick="nextSkill()">Kemampuan Berikutnya ➡</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card pink-border">
+        <h2>💵 Galeri Kartu Gambar Pecahan Uang Rupiah (Visual Jelas)</h2>
+        <p style="margin:0 0 6px; color:var(--muted); font-size:0.9rem;">
+          Klik kartu uang mana saja untuk melihat nilai nominal dan mendengarkan pengucapannya secara jelas.
+        </p>
+        <div class="money-grid" id="galleryMoneyGrid"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: GAME LATIHAN -->
+    <div id="game-latihan" class="tab-panel">
+      <div class="card">
+        <div class="game-top">
+          <h2>🎮 Game Latihan: Kasir Cilik &amp; Dompet Pintar</h2>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <span class="score-pill" id="gameScorePill">⭐ Bintang: 0 | Beruntun: 0</span>
+            <button class="btn btn-soft" onclick="newGameRound()">🔄 Soal Baru</button>
+          </div>
+        </div>
+
+        <div class="control-group" style="max-width:440px; margin-bottom:14px;">
+          <label for="gameSkillSelect">Pilih Mode Kemampuan Game (Sulit → Mudah)</label>
+          <select id="gameSkillSelect" onchange="newGameRound()">
+            <option value="0">1. [Sulit] Hitung Kembalian Pecahan Campuran</option>
+            <option value="1">2. [Menengah-Atas] Hitung Kembalian Uang Pas / Bulat</option>
+            <option value="2">3. [Menengah] Menjumlahkan Dua Pecahan Uang</option>
+            <option value="3">4. [Mudah-Menengah] Mencocokkan Uang dengan Harga</option>
+            <option value="4" selected>5. [Mudah] Mengenal &amp; Memilih Pecahan Uang</option>
+          </select>
+        </div>
+
+        <div class="game-arena">
+          <div class="prompt-banner" id="gamePromptBanner"></div>
+
+          <div style="font-weight:800; font-size:0.92rem; color:#193b61;">
+            Ketuk kartu uang di bawah ini untuk meletakkan ke <strong>Nampan Jawaban</strong>:
+          </div>
+          <div class="money-grid" id="gameMoneyChoices"></div>
+
+          <div style="font-weight:800; font-size:0.92rem; color:#6d1b40; margin-top:14px;">
+            🧺 Nampan Jawaban Kamu (ketuk uang di nampan untuk menghapusnya):
+          </div>
+          <div class="tray-box" id="answerTray"></div>
+          <div id="trayTotalText" style="margin-top:6px; font-weight:800; font-size:0.92rem; color:#1e3552;">
+            Total di Nampan: Rp 0
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
+            <button class="btn btn-pink" onclick="checkGameAnswer()">✅ Periksa Jawaban</button>
+            <button class="btn btn-soft" onclick="clearTray()">🗑️ Kosongkan Nampan</button>
+            <button class="btn btn-blue" onclick="showGameHint()">💡 Petunjuk Visual</button>
+          </div>
+
+          <div class="feedback-box" id="gameFeedback"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: CHATBOT & ADAPTASI -->
+    <div id="chatbot-adaptif" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>💬 Teman Belajar Uang &amp; Kembalian</h2>
+          <p style="margin:0 0 8px; color:var(--muted); font-size:0.9rem;">
+            Menjawab pertanyaan singkat tentang nilai uang, cara menghitung kembalian, dan langkah tenang saat berlatih.
+          </p>
+          <div class="chip-row">
+            <span class="q-chip" onclick="askBot('Bagaimana cara menghitung kembalian?')">Cara hitung kembalian?</span>
+            <span class="q-chip" onclick="askBot('Uang 10 ribu sama dengan berapa 5 ribuan?')">10 ribu = berapa 5 ribu?</span>
+            <span class="q-chip" onclick="askBot('Aku salah hitung kembalian, harus apa?')">Salah hitung kembalian</span>
+            <span class="q-chip" onclick="askBot('Beri aku semangat!')">Minta semangat</span>
+          </div>
+          <div class="chat-box" id="chatBox"></div>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="chatInput" placeholder="Tanya tentang uang atau kembalian..." onkeydown="if(event.key==='Enter') sendChatMsg()" />
+            <button class="btn btn-blue" onclick="sendChatMsg()">Kirim</button>
+          </div>
+        </div>
+
+        <div class="card pink-border">
+          <h2>🔀 Jalur Personalisasi &amp; Adaptive Learning</h2>
+          <div id="adaptiveInfoBox" style="background:var(--baby-blue-soft); border:2px solid var(--baby-blue); border-radius:16px; padding:14px;"></div>
+          <div style="margin-top:14px;">
+            <h3 style="margin:0 0 8px; font-size:1rem; color:#193b61;">Strategi Adaptasi untuk Siswa Autis</h3>
+            <ul style="margin:0; padding-left:18px; color:var(--muted); font-size:0.91rem;">
+              <li><strong>Prediktabilitas &amp; Struktur</strong>: Setiap soal menampilkan nominal uang secara visual agar tidak bergantung pada hafalan abstrak semata.</li>
+              <li><strong>Dukungan Bertingkat</strong>: Mulai dari soal kembalian bertingkat hingga pengenalan nilai nominal dasar, dengan bantuan visual yang bisa disesuaikan.</li>
+              <li><strong>Umpan Balik Non-Menghakimi</strong>: Jawaban kurang tepat diarahkan ke petunjuk langkah berikutnya tanpa efek kejut atau suara keras.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: ANALYTICS & ETIKA -->
+    <div id="analytics-asesmen" class="tab-panel">
+      <div class="card">
+        <h2>📊 Rekap Kemajuan Belajar (Data Simulasi Anonim)</h2>
+        <div class="kpi-row" id="kpiRow"></div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Kode</th>
+                <th>Profil Simulasi</th>
+                <th>Total Bintang</th>
+                <th>Fokus Kemampuan</th>
+                <th>Level Dukungan</th>
+              </tr>
+            </thead>
+            <tbody id="analyticsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card pink-border">
+        <h2>🛡️ Catatan Privasi &amp; Pendampingan Guru</h2>
+        <div class="grid-2" style="gap:12px;">
+          <div style="background:var(--baby-blue-soft); border-radius:16px; padding:14px; border:1.5px solid var(--baby-blue);">
+            <h3 style="margin:0 0 6px; font-size:1rem; color:#193b61;">Privasi &amp; Data Anonim</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--muted);">Seluruh data pada prototipe memakai kode anonim (<code>A-01</code> s.d. <code>A-04</code>) tanpa menyimpan identitas asli peserta didik.</p>
+          </div>
+          <div style="background:var(--pink-soft); border-radius:16px; padding:14px; border:1.5px solid var(--pink-muda);">
+            <h3 style="margin:0 0 6px; font-size:1rem; color:#6d1b40;">Peran Guru &amp; Validitas Konten</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--muted);">Media ini membantu menyajikan latihan visual dan umpan balik awal secara tenang, sementara pendampingan emosi, sensorik, dan penilaian akhir tetap dilakukan oleh guru.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Dirancang oleh <strong>Inez Ardelia Maliha</strong> • Media Belajar Matematika: Mengenal Uang &amp; Kembalian untuk Siswa Autis (5 Kemampuan: Sulit → Mudah)
+  </footer>
+
+  <script>
+    const DENOMS = [1000, 2000, 5000, 10000, 20000];
+
+    function formatRp(n) {
+      return "Rp " + Number(n).toLocaleString("id-ID");
+    }
+
+    function makeMoneySvg(val, width = 128, height = 74) {
+      const palette = {
+        1000: { bg: "#e3f2fd", border: "#7bb8f0", accent: "#2c6ea8", txt: "1.000" },
+        2000: { bg: "#f3e5f5", border: "#c69be0", accent: "#6d3b8e", txt: "2.000" },
+        5000: { bg: "#fff8e1", border: "#f2c66d", accent: "#9c6b14", txt: "5.000" },
+        10000: { bg: "#fce4ec", border: "#f28cb8", accent: "#9e2b5d", txt: "10.000" },
+        20000: { bg: "#e0f7fa", border: "#6bc9d4", accent: "#1b6e78", txt: "20.000" }
+      };
+      const p = palette[val] || palette[1000];
+      return `
+        <svg width="${width}" height="${height}" viewBox="0 0 140 80" style="display:block; margin:0 auto;">
+          <rect x="3" y="3" width="134" height="74" rx="12" fill="${p.bg}" stroke="${p.border}" stroke-width="3"/>
+          <rect x="11" y="11" width="118" height="58" rx="8" fill="none" stroke="${p.border}" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <circle cx="32" cy="40" r="14" fill="#ffffff" stroke="${p.accent}" stroke-width="2"/>
+          <text x="32" y="44" text-anchor="middle" font-size="11" font-weight="800" fill="${p.accent}">Rp</text>
+          <text x="88" y="37" text-anchor="middle" font-size="10" font-weight="700" fill="${p.accent}">UANG KERTAS</text>
+          <text x="88" y="55" text-anchor="middle" font-size="17" font-weight="900" fill="#1e3552">${p.txt}</text>
+        </svg>
+      `;
+    }
+
+    // 5 Kemampuan: diurutkan dari SULIT (indeks 0) ke MUDAH (indeks 4)
+    const SKILLS = [
+      {
+        id: 0,
+        short: "1. Kembalian Campuran",
+        diff: "Tingkat Sulit",
+        title: "Kemampuan 1 (Tingkat Sulit): Menghitung Kembalian dari Beberapa Pecahan",
+        summary: "Menggabungkan beberapa lembar uang bayar lalu mengurangi harga barang dan menyusun uang kembalian.",
+        stepsText: [
+          "1) Jumlahkan dulu semua uang yang diberikan (misalnya Rp 10.000 + Rp 5.000 = Rp 15.000).",
+          "2) Kurangi dengan harga barang (misalnya Rp 15.000 − Rp 12.000 = Rp 3.000).",
+          "3) Susun uang kembalian dari pecahan yang sesuai (misalnya Rp 2.000 + Rp 1.000)."
+        ],
+        samplePaid: [10000, 5000],
+        samplePrice: 12000,
+        sampleChange: [2000, 1000]
+      },
+      {
+        id: 1,
+        short: "2. Kembalian Dasar",
+        diff: "Menengah-Atas",
+        title: "Kemampuan 2 (Menengah-Atas): Menghitung Kembalian Uang Bayar",
+        summary: "Menentukan selisih antara uang yang dibayarkan dan harga barang yang dibeli.",
+        stepsText: [
+          "1) Lihat uang yang dibayar (misalnya Rp 10.000) dan harga barang (misalnya Rp 7.000).",
+          "2) Hitung selisihnya: uang bayar dikurangi harga (Rp 10.000 − Rp 7.000 = Rp 3.000).",
+          "3) Pilih pecahan uang yang nilainya sama dengan kembalian (Rp 2.000 + Rp 1.000)."
+        ],
+        samplePaid: [10000],
+        samplePrice: 7000,
+        sampleChange: [2000, 1000]
+      },
+      {
+        id: 2,
+        short: "3. Jumlahkan Uang",
+        diff: "Menengah",
+        title: "Kemampuan 3 (Menengah): Menjumlahkan Dua Pecahan Uang",
+        summary: "Menyatukan nilai dua pecahan uang untuk mengetahui jumlah totalnya.",
+        stepsText: [
+          "1) Lihat kartu uang pertama dan kartu uang kedua.",
+          "2) Gabungkan nilainya (contoh: Rp 5.000 + Rp 2.000 = Rp 7.000).",
+          "3) Sebutkan atau pilih kartu dengan total nilai yang sama."
+        ],
+        samplePaid: [5000, 2000],
+        samplePrice: 7000,
+        sampleChange: [5000, 2000]
+      },
+      {
+        id: 3,
+        short: "4. Bayar Sesuai Harga",
+        diff: "Mudah-Menengah",
+        title: "Kemampuan 4 (Mudah-Menengah): Memilih Uang Sesuai Harga Barang",
+        summary: "Menyesuaikan pilihan uang dengan label harga barang sederhana.",
+        stepsText: [
+          "1) Baca atau lihat angka harga barang pada kartu label.",
+          "2) Cari kartu uang yang nilainya sama atau setara dengan harga tersebut.",
+          "3) Letakkan pada nampan dengan tenang."
+        ],
+        samplePaid: [5000],
+        samplePrice: 5000,
+        sampleChange: [5000]
+      },
+      {
+        id: 4,
+        short: "5. Mengenal Uang",
+        diff: "Tingkat Mudah",
+        title: "Kemampuan 5 (Tingkat Mudah): Mengenal & Memilih Nilai Pecahan Uang",
+        summary: "Mengenali bentuk, warna, dan angka nominal pecahan uang (Rp 1.000 s.d. Rp 20.000).",
+        stepsText: [
+          "1) Perhatikan angka besar dan warna kartu uang.",
+          "2) Cocokkan dengan nama pecahan yang diminta (contoh: Rp 5.000).",
+          "3) Tekan tombol suara bila ingin mendengar pengucapannya."
+        ],
+        samplePaid: [5000],
+        samplePrice: 5000,
+        sampleChange: [5000]
+      }
+    ];
+
+    const PROFILES = {
+      "A-01": { code: "A-01", desc: "Visual Kuat & Suka Angka • Fokus Tinggi", stars: 12, focus: "Kemampuan 1–2", level: "mandiri" },
+      "A-02": { code: "A-02", desc: "Sensitif Suara • Butuh Urutan Jelas", stars: 9, focus: "Kemampuan 2–3", level: "visual" },
+      "A-03": { code: "A-03", desc: "Cepat Lelah • Suka Tantangan Singkat", stars: 7, focus: "Kemampuan 3–4", level: "visual" },
+      "A-04": { code: "A-04", desc: "Butuh Bantuan Bertahap • Latihan Dasar", stars: 5, focus: "Kemampuan 4–5", level: "intensif" }
+    };
+
+    let currentSkillIdx = 0; // mulai dari Kemampuan 1 (Sulit) lalu berurutan ke 5 (Mudah)
+    let genIdx = 0;
+    let voiceOn = true;
+    let trayCoins = [];
+    let currentGameSpec = null;
+    let scoreStars = 0;
+    let streakCount = 0;
+
+    function showTab(tabId, btn) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      if (btn) btn.classList.add("active");
+      if (tabId === "analytics-asesmen") renderAnalytics();
+      if (tabId === "chatbot-adaptif") updateAdaptiveBox();
+    }
+
+    function toggleVoice() {
+      voiceOn = !voiceOn;
+      document.getElementById("voiceBtnLabel").textContent = voiceOn
+        ? "🔊 Suara Aktif (Klik Matikan)"
+        : "🔇 Suara Mati (Klik Aktifkan)";
+      if (!voiceOn && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function speak(text) {
+      if (!voiceOn || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "id-ID";
+      u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    }
+
+    function cycleGenNote() {
+      genIdx = (genIdx + 1) % 3;
+      renderSkillDetail();
+    }
+
+    function changeProfile() {
+      const p = PROFILES[document.getElementById("profileSelect").value];
+      document.getElementById("supportSelect").value = p.level;
+      updateAdaptiveBox();
+      renderAnalytics();
+    }
+
+    function renderSkillTabs() {
+      const wrap = document.getElementById("skillTabs");
+      wrap.innerHTML = "";
+      SKILLS.forEach((sk, idx) => {
+        const div = document.createElement("div");
+        div.className = "skill-chip" + (idx === currentSkillIdx ? " active" : "");
+        div.innerHTML = `<div>${sk.short}</div><span class="diff-tag">${sk.diff}</span>`;
+        div.onclick = () => {
+          currentSkillIdx = idx;
+          renderSkillDetail();
+        };
+        wrap.appendChild(div);
+      });
+    }
+
+    function renderSkillDetail() {
+      renderSkillTabs();
+      const sk = SKILLS[currentSkillIdx];
+      const lvl = document.getElementById("supportSelect").value;
+
+      const paidHtml = sk.samplePaid.map(v => `<div style="text-align:center;">${makeMoneySvg(v, 112, 66)}<div style="font-size:0.78rem;font-weight:800;">${formatRp(v)}</div></div>`).join("");
+      const chgHtml = sk.sampleChange.map(v => `<div style="text-align:center;">${makeMoneySvg(v, 112, 66)}<div style="font-size:0.78rem;font-weight:800;">${formatRp(v)}</div></div>`).join("");
+
+      document.getElementById("skillVisualBox").innerHTML = `
+        <div style="flex:1; min-width:250px;">
+          <span class="tag-pill tag-blue">${sk.diff}</span>
+          <h3 style="margin:4px 0 6px; font-size:1.15rem; color:#163559;">${sk.title}</h3>
+          <p style="margin:0; color:var(--muted); font-size:0.93rem;">${sk.summary}</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; background:#f8fbff; padding:12px; border-radius:16px; border:1.5px solid var(--baby-blue);">
+          <div>
+            <div style="font-size:0.76rem; font-weight:800; color:#2b547e; margin-bottom:4px;">Contoh Uang / Target</div>
+            <div style="display:flex; gap:8px;">${paidHtml}</div>
+          </div>
+          <div style="font-size:1.4rem; font-weight:900; color:#e05292;">➜</div>
+          <div>
+            <div style="font-size:0.76rem; font-weight:800; color:#7c2249; margin-bottom:4px;">Hasil / Kembalian</div>
+            <div style="display:flex; gap:8px;">${chgHtml}</div>
+          </div>
+        </div>
+      `;
+
+      const extraGen = [
+        "Fokus pada satu langkah dahulu, lalu centang di pikiran sebelum pindah ke langkah berikutnya.",
+        "Gunakan gambar uang sebagai patokan visual agar berhitung lebih tenang dan jelas.",
+        "Tidak perlu terburu-buru—ketepatan urutan jauh lebih penting daripada kecepatan."
+      ];
+
+      const listHtml = sk.stepsText.map(t => `<li style="margin-bottom:4px;">${t}</li>`).join("");
+      const modeNote = lvl === "intensif"
+        ? "<p style='margin:8px 0 0; font-size:0.88rem; color:#6d1b40;'><strong>Mode Bantuan Penuh:</strong> Guru/pendamping dapat menutupi langkah ke-2 dan ke-3 sampai langkah ke-1 selesai.</p>"
+        : `<p style="margin:8px 0 0; font-size:0.88rem; color:#1d4269;"><strong>Tips Belajar:</strong> ${extraGen[genIdx]}</p>`;
+
+      document.getElementById("skillGenText").innerHTML = `
+        <ol style="margin:4px 0 0; padding-left:20px; font-weight:600; color:#1e3552;">${listHtml}</ol>
+        ${modeNote}
+      `;
+    }
+
+    function speakSkill() {
+      const sk = SKILLS[currentSkillIdx];
+      speak(`${sk.title}. ${sk.summary}. ${sk.stepsText.join(" ")}`);
+    }
+
+    function goToGameForSkill() {
+      document.getElementById("gameSkillSelect").value = String(currentSkillIdx);
+      const gameTabBtn = document.querySelectorAll(".tab-btn")[1];
+      showTab("game-latihan", gameTabBtn);
+      newGameRound();
+    }
+
+    function prevSkill() {
+      if (currentSkillIdx > 0) {
+        currentSkillIdx -= 1;
+        renderSkillDetail();
+      }
+    }
+
+    function nextSkill() {
+      if (currentSkillIdx < SKILLS.length - 1) {
+        currentSkillIdx += 1;
+        renderSkillDetail();
+      }
+    }
+
+    function renderGalleryMoney() {
+      const g = document.getElementById("galleryMoneyGrid");
+      g.innerHTML = "";
+      DENOMS.forEach(val => {
+        const card = document.createElement("div");
+        card.className = "money-tile";
+        card.innerHTML = `
+          ${makeMoneySvg(val, 132, 76)}
+          <div class="money-label">${formatRp(val)}</div>
+          <div class="money-sub">Klik untuk dengar suara</div>
+        `;
+        card.onclick = () => speak(`Uang ${formatRp(val)}`);
+        g.appendChild(card);
+      });
+    }
+
+    // GAME LOGIC
+    function newGameRound() {
+      const mode = parseInt(document.getElementById("gameSkillSelect").value, 10);
+      trayCoins = [];
+      document.getElementById("gameFeedback").className = "feedback-box";
+      document.getElementById("gameFeedback").textContent = "";
+
+      if (mode === 0) {
+        // 1. [Sulit] Kembalian pecahan campuran
+        const cases = [
+          { paid: [10000, 5000], price: 12000, target: 3000, hint: "10.000 + 5.000 = 15.000. Lalu 15.000 − 12.000 = 3.000 (pilih 2.000 + 1.000)." },
+          { paid: [20000, 5000], price: 18000, target: 7000, hint: "20.000 + 5.000 = 25.000. Lalu 25.000 − 18.000 = 7.000 (pilih 5.000 + 2.000)." },
+          { paid: [10000, 10000], price: 14000, target: 6000, hint: "10.000 + 10.000 = 20.000. Lalu 20.000 − 14.000 = 6.000 (pilih 5.000 + 1.000)." }
+        ];
+        const c = cases[Math.floor(Math.random() * cases.length)];
+        currentGameSpec = {
+          mode,
+          title: "Hitung Kembalian Pecahan Campuran",
+          question: `Uang bayar: ${c.paid.map(formatRp).join(" + ")} (${formatRp(c.paid.reduce((a,b)=>a+b,0))}). Harga barang: ${formatRp(c.price)}. Susun uang kembaliannya!`,
+          visualCoins: c.paid,
+          targetSum: c.target,
+          hint: c.hint
+        };
+      } else if (mode === 1) {
+        // 2. [Menengah-Atas] Kembalian dasar
+        const cases = [
+          { paid: [10000], price: 7000, target: 3000, hint: "Rp 10.000 dikurangi Rp 7.000 adalah Rp 3.000 (bisa 2.000 + 1.000)." },
+          { paid: [10000], price: 6000, target: 4000, hint: "Rp 10.000 dikurangi Rp 6.000 adalah Rp 4.000 (bisa 2.000 + 2.000)." },
+          { paid: [20000], price: 15000, target: 5000, hint: "Rp 20.000 dikurangi Rp 15.000 adalah Rp 5.000." }
+        ];
+        const c = cases[Math.floor(Math.random() * cases.length)];
+        currentGameSpec = {
+          mode,
+          title: "Hitung Kembalian Uang Bayar",
+          question: `Kamu bayar ${formatRp(c.paid[0])} untuk barang seharga ${formatRp(c.price)}. Berapa kembalian yang harus disiapkan?`,
+          visualCoins: c.paid,
+          targetSum: c.target,
+          hint: c.hint
+        };
+      } else if (mode === 2) {
+        // 3. [Menengah] Menjumlahkan dua pecahan uang
+        const cases = [
+          { pair: [5000, 2000], target: 7000, hint: "5.000 ditambah 2.000 sama dengan 7.000 (pilih 5.000 + 2.000)." },
+          { pair: [10000, 5000], target: 15000, hint: "10.000 ditambah 5.000 sama dengan 15.000." },
+          { pair: [2000, 1000], target: 3000, hint: "2.000 ditambah 1.000 sama dengan 3.000." }
+        ];
+        const c = cases[Math.floor(Math.random() * cases.length)];
+        currentGameSpec = {
+          mode,
+          title: "Menjumlahkan Dua Pecahan Uang",
+          question: `Gabungkan nilai ${formatRp(c.pair[0])} dan ${formatRp(c.pair[1])}, lalu susun jumlahnya di nampan!`,
+          visualCoins: c.pair,
+          targetSum: c.target,
+          hint: c.hint
+        };
+      } else if (mode === 3) {
+        // 4. [Mudah-Menengah] Bayar sesuai harga
+        const items = [
+          { label: "Roti Manis", price: 5000, hint: "Cari kartu uang bernilai Rp 5.000." },
+          { label: "Susu Kotak", price: 10000, hint: "Cari kartu uang bernilai Rp 10.000." },
+          { label: "Air Mineral", price: 2000, hint: "Cari kartu uang bernilai Rp 2.000." }
+        ];
+        const it = items[Math.floor(Math.random() * items.length)];
+        currentGameSpec = {
+          mode,
+          title: "Memilih Uang Sesuai Harga",
+          question: `Harga ${it.label} adalah ${formatRp(it.price)}. Letakkan uang yang sesuai di nampan!`,
+          visualCoins: [],
+          targetSum: it.price,
+          hint: it.hint
+        };
+      } else {
+        // 5. [Mudah] Mengenal nilai pecahan uang
+        const target = [1000, 2000, 5000, 10000, 20000][Math.floor(Math.random() * 5)];
+        currentGameSpec = {
+          mode,
+          title: "Mengenal & Memilih Pecahan Uang",
+          question: `Ayo temukan kartu uang ${formatRp(target)} lalu letakkan di nampan!`,
+          visualCoins: [],
+          targetSum: target,
+          hint: `Perhatikan kartu uang bertuliskan ${formatRp(target)}.`
+        };
+      }
+
+      renderGameStage();
+    }
+
+    function renderGameStage() {
+      const sp = currentGameSpec;
+      const visHtml = sp.visualCoins.length
+        ? `<div style="display:flex; gap:8px; flex-wrap:wrap;">${sp.visualCoins.map(v => `<div>${makeMoneySvg(v, 104, 60)}<div style="text-align:center;font-size:0.75rem;font-weight:800;">${formatRp(v)}</div></div>`).join("")}</div>`
+        : `<div style="font-size:2rem;">🛒</div>`;
+
+      document.getElementById("gamePromptBanner").innerHTML = `
+        <div style="max-width:680px;">
+          <span class="tag-pill">${sp.title}</span>
+          <div style="font-size:1.05rem; font-weight:800; color:#163252;">${sp.question}</div>
+        </div>
+        <div>${visHtml}</div>
+      `;
+
+      const choices = document.getElementById("gameMoneyChoices");
+      choices.innerHTML = "";
+      DENOMS.forEach(val => {
+        const tile = document.createElement("div");
+        tile.className = "money-tile";
+        tile.innerHTML = `
+          ${makeMoneySvg(val, 126, 72)}
+          <div class="money-label">+ ${formatRp(val)}</div>
+        `;
+        tile.onclick = () => {
+          trayCoins.push(val);
+          renderTray();
+        };
+        choices.appendChild(tile);
+      });
+
+      renderTray();
+    }
+
+    function renderTray() {
+      const tray = document.getElementById("answerTray");
+      tray.innerHTML = "";
+      if (!trayCoins.length) {
+        tray.innerHTML = `<span style="color:var(--muted); font-size:0.88rem;">Nampan masih kosong. Ketuk kartu uang di atas.</span>`;
+      } else {
+        trayCoins.forEach((val, i) => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "btn btn-pink-soft";
+          chip.style.padding = "7px 12px";
+          chip.style.fontSize = "0.86rem";
+          chip.textContent = `${formatRp(val)} ✕`;
+          chip.title = "Klik untuk melepas dari nampan";
+          chip.onclick = () => {
+            trayCoins.splice(i, 1);
+            renderTray();
+          };
+          tray.appendChild(chip);
+        });
+      }
+      const sum = trayCoins.reduce((a, b) => a + b, 0);
+      document.getElementById("trayTotalText").textContent = `Total di Nampan: ${formatRp(sum)}`;
+    }
+
+    function showGameHint() {
+      const fb = document.getElementById("gameFeedback");
+      fb.className = "feedback-box retry";
+      fb.textContent = "💡 Petunjuk: " + currentGameSpec.hint;
+      speak(currentGameSpec.hint);
+    }
+
+    function clearTray() {
+      trayCoins = [];
+      renderTray();
+      document.getElementById("gameFeedback").className = "feedback-box";
+    }
+
+    function checkGameAnswer() {
+      const sum = trayCoins.reduce((a, b) => a + b, 0);
+      const fb = document.getElementById("gameFeedback");
+      const pKey = document.getElementById("profileSelect").value;
+
+      if (sum === currentGameSpec.targetSum) {
+        scoreStars += 1;
+        streakCount += 1;
+        PROFILES[pKey].stars += 1;
+        fb.className = "feedback-box ok";
+        fb.textContent = `🎉 Tepat sekali! Total di nampan ${formatRp(sum)} sesuai target. Kamu dapat +1 bintang!`;
+        speak(`Hebat! Jawabanmu ${formatRp(sum)} sudah tepat.`);
+        document.getElementById("gameScorePill").textContent = `⭐ Bintang: ${scoreStars} | Beruntun: ${streakCount}`;
+      } else {
+        streakCount = 0;
+        fb.className = "feedback-box retry";
+        fb.textContent = `🌱 Total di nampan baru ${formatRp(sum)}, sedangkan targetnya ${formatRp(currentGameSpec.targetSum)}. Coba sesuaikan lagi ya—klik "Petunjuk Visual" bila perlu.`;
+        speak(`Totalnya masih ${formatRp(sum)}. Yuk coba lagi dengan tenang.`);
+        document.getElementById("gameScorePill").textContent = `⭐ Bintang: ${scoreStars} | Beruntun: ${streakCount}`;
+      }
+    }
+
+    // CHATBOT & ADAPTIVE
+    function addChatBubble(sender, html) {
+      const box = document.getElementById("chatBox");
+      const div = document.createElement("div");
+      div.className = `bubble ${sender === "user" ? "bubble-user" : "bubble-bot"}`;
+      div.innerHTML = html;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function replyBot(q) {
+      const low = q.toLowerCase();
+      if (low.includes("kembalian")) {
+        return "Untuk mencari kembalian: <strong>Uang Bayar − Harga Barang</strong>. Contoh: bayar Rp 10.000, harga Rp 7.000 → kembaliannya <strong>Rp 3.000</strong>.";
+      }
+      if (low.includes("10 ribu") || low.includes("5 ribu")) {
+        return "<strong>Rp 10.000</strong> sama dengan <strong>dua lembar Rp 5.000</strong> (5.000 + 5.000 = 10.000).";
+      }
+      if (low.includes("salah")) {
+        return "Tidak apa-apa salah saat latihan! Kosongkan nampan, lihat kembali angka targetnya, lalu coba satu per satu dengan tenang.";
+      }
+      if (low.includes("semangat")) {
+        return "Kamu hebat sudah mau berlatih mengenal uang dan kembalian. Pelan-pelan saja, pasti makin bisa! ⭐";
+      }
+      return "Kamu bisa pilih mode game dari <strong>Kemampuan 5 (Mudah)</strong> sampai <strong>Kemampuan 1 (Sulit)</strong> lalu ketuk kartu uang untuk mengisi nampan.";
+    }
+
+    function sendChatMsg() {
+      const inp = document.getElementById("chatInput");
+      const txt = inp.value.trim();
+      if (!txt) return;
+      addChatBubble("user", txt);
+      inp.value = "";
+      setTimeout(() => addChatBubble("bot", replyBot(txt)), 160);
+    }
+
+    function askBot(txt) {
+      addChatBubble("user", txt);
+      setTimeout(() => addChatBubble("bot", replyBot(txt)), 160);
+    }
+
+    function updateAdaptiveBox() {
+      const p = PROFILES[document.getElementById("profileSelect").value];
+      const lvl = document.getElementById("supportSelect").value;
+      const mapLvl = {
+        mandiri: "Mandiri Terarah (Isyarat Singkat)",
+        visual: "Dukungan Visual & Langkah Runtut",
+        intensif: "Bantuan Penuh (Satu Langkah per Waktu)"
+      };
+      document.getElementById("adaptiveInfoBox").innerHTML = `
+        <div style="font-weight:800; font-size:1.02rem; color:#163559; margin-bottom:6px;">
+          Profil Aktif: ${p.code} (${p.desc})
+        </div>
+        <div style="font-size:0.92rem; color:var(--ink);">
+          <strong>Level Dukungan:</strong> ${mapLvl[lvl]}<br/>
+          <strong>Rekomendasi Latihan:</strong> Mulai dari <strong>${p.focus}</strong> dan gunakan tombol <em>Petunjuk Visual</em> saat menyusun uang kembalian.
+        </div>
+      `;
+    }
+
+    function renderAnalytics() {
+      const list = Object.values(PROFILES);
+      const totalAllStars = list.reduce((a, b) => a + b.stars, 0) + scoreStars;
+      document.getElementById("kpiRow").innerHTML = `
+        <div class="kpi"><div class="k-lbl">Jumlah Kemampuan</div><div class="k-val">5 Tahap</div></div>
+        <div class="kpi"><div class="k-lbl">Urutan Kesulitan</div><div class="k-val">Sulit → Mudah</div></div>
+        <div class="kpi"><div class="k-lbl">Bintang Sesi Ini</div><div class="k-val">⭐ ${scoreStars}</div></div>
+        <div class="kpi"><div class="k-lbl">Total Bintang Profil</div><div class="k-val">⭐ ${totalAllStars}</div></div>
+      `;
+
+      const tb = document.getElementById("analyticsBody");
+      tb.innerHTML = "";
+      list.forEach(item => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${item.code}</strong></td>
+          <td>${item.desc}</td>
+          <td>⭐ ${item.stars}</td>
+          <td>${item.focus}</td>
+          <td>${item.level.toUpperCase()}</td>
+        `;
+        tb.appendChild(tr);
+      });
+    }
+
+    // Init
+    addChatBubble("bot", "Halo! Aku Asisten Belajar Uang & Kembalian. Yuk berlatih mengenali pecahan uang dan menghitung kembalian dengan santai!");
+    renderSkillDetail();
+    renderGalleryMoney();
+    newGameRound();
+    updateAdaptiveBox();
+    renderAnalytics();
+  </script>
+</body>
+</html>
